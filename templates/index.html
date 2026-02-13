@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<title>AI Sentiment Analyzer</title>
+
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+
+<style>
+body {
+    background: linear-gradient(135deg, #667eea, #764ba2);
+    min-height: 100vh;
+}
+
+.navbar-brand {
+    font-weight: bold;
+    font-size: 26px;
+}
+
+.card {
+    border-radius: 15px;
+    box-shadow: 0 8px 25px rgba(0,0,0,0.15);
+}
+
+.result-box {
+    font-size: 36px;
+    font-weight: bold;
+}
+
+.fade-in {
+    animation: fadeIn 0.6s ease-in-out;
+}
+
+@keyframes fadeIn {
+    from {opacity: 0; transform: translateY(10px);}
+    to {opacity: 1; transform: translateY(0);}
+}
+</style>
+
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+<nav class="navbar navbar-dark bg-dark shadow">
+<div class="container-fluid">
+<span class="navbar-brand">🤖 AI Sentiment Analyzer Dashboard</span>
+</div>
+</nav>
+
+<!-- MAIN CONTENT -->
+<div class="container mt-5">
+
+<div class="row justify-content-center">
+
+<div class="col-lg-8">
+
+<!-- INPUT CARD -->
+<div class="card p-4 mb-4 fade-in">
+
+<h4 class="mb-3 text-center">Analyze Text Sentiment</h4>
+
+<form method="POST">
+
+<textarea
+name="text"
+class="form-control mb-3"
+rows="4"
+placeholder="Type your sentence here..."
+required
+>{{ text }}</textarea>
+
+<button class="btn btn-primary w-100 btn-lg">
+Analyze Sentiment
+</button>
+
+</form>
+
+</div>
+
+<!-- RESULT CARD -->
+{% if result %}
+<div class="card p-4 text-center fade-in">
+
+<h5>Predicted Sentiment</h5>
+
+<div class="result-box {{ result.color }}">
+{{ result.emoji }} {{ result.sentiment }}
+</div>
+
+</div>
+{% endif %}
+
+</div>
+
+</div>
+
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+
+</body>
+</html>
